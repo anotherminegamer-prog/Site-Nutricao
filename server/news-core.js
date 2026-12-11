@@ -27,7 +27,15 @@ const decodeEntities = (s) =>
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&");
 
-const stripTags = (s) => s.replace(/<[^>]*>/g, "");
+const stripTags = (s) => {
+  let prev;
+  let cur = s;
+  do {
+    prev = cur;
+    cur = cur.replace(/<[^>]*>/g, "");
+  } while (cur !== prev);
+  return cur;
+};
 const clean = (s) => decodeEntities(stripTags(decodeEntities(s))).replace(/\s+/g, " ").trim();
 
 function tagText(block, name) {
