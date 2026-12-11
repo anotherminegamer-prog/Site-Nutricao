@@ -54,13 +54,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+       - name: Verify APIsec credentials
+         env:
+          APISEC_USERNAME: ${{ secrets.APISEC_USERNAME }}
+          APISEC_PASSWORD: ${{ secrets.APISEC_PASSWORD }}
+         run: |
+          if [ -z "$APISEC_USERNAME" ] || [ -z "$APISEC_PASSWORD" ]; then
+            echo "::error::Missing APIsec credentials. Add APISEC_USERNAME and APISEC_PASSWORD as repository Actions secrets."
+            exit 1
+          fi
        - name: APIsec scan
          uses: apisec-inc/apisec-run-scan@025432089674a28ba8fb55f8ab06c10215e772ea
          with:
           # The APIsec username with which the scans will be executed
-          apisec-username: Gabriel H.
+          apisec-username: ${{ secrets.APISEC_USERNAME }}
           # The Password of the APIsec user with which the scans will be executed
-          apisec-password: H32%&#et!kj*
+          apisec-password: ${{ secrets.APISEC_PASSWORD }}
           # The name of the project for security scan
           apisec-project: "VAmPI"
           # The name of the sarif format result file The file is written only if this property is provided.
